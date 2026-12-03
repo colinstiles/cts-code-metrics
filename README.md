@@ -207,12 +207,18 @@ Do not commit the token to the repository.
 
 ## Local Setup
 
-From the repository root, use Command Prompt in VS Code.
+From the repository root.
 
-Activate the virtual environment:
+Windows Command Prompt:
 
 ```cmd
-.venv\Scripts\activate.bat
+.venv-win\Scripts\activate.bat
+```
+
+WSL:
+
+```bash
+source .venv/bin/activate
 ```
 
 Confirm required tools:

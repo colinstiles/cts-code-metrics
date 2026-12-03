@@ -6,7 +6,9 @@ tmp/
 # Python
 __pycache__/
 *.pyc
-.venv/
+.venv
+.venv-win
+venv/
 .env
 
 # OS/editor
