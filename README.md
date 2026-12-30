@@ -37,8 +37,12 @@ The dashboard updates when the GitHub Actions workflow successfully regenerates 
 
 ```text
 cts-code-metrics/
+├─ .devcontainer/
+│  └─ devcontainer.json
 ├─ .github/
+│  ├─ dependabot.yml
 │  └─ workflows/
+│     ├─ ci.yml
 │     └─ collect-metrics.yml
 ├─ config/
 │  └─ repos.txt
@@ -56,7 +60,13 @@ cts-code-metrics/
 │     ├─ run_summary_history.csv
 │     └─ repo_summary_history.csv
 ├─ scripts/
-│  └─ collect_metrics.py
+│  ├─ collect_metrics.py
+│  └─ setup.sh
+├─ tests/
+│  └─ test_collect_metrics.py
+├─ pyproject.toml
+├─ uv.lock
+├─ .python-version
 ├─ .gitignore
 └─ README.md
 ```
@@ -205,26 +215,49 @@ Metadata: Read-only
 
 Do not commit the token to the repository.
 
-## Local Setup
+## Development environments
 
-From the repository root.
-
-Windows Command Prompt:
-
-```cmd
-.venv-win\Scripts\activate.bat
-```
-
-WSL:
+Python 3.13 and `uv` are the supported toolchain. From the repository root:
 
 ```bash
-source .venv/bin/activate
+bash scripts/setup.sh
 ```
+
+That shared script is used by the dev container, Cursor cloud agents, and pull-request CI. Install failures stop the script.
+
+### GitHub Codespaces from a phone browser
+
+1. Open this repository on GitHub in the phone browser.
+2. Create a Codespace. The container uses Python 3.13 and runs `scripts/setup.sh`.
+3. Preview the dashboard by forwarding port 8080 after starting:
+
+```bash
+uv run python -m http.server 8080 --directory docs
+```
+
+### Cursor cloud agents
+
+Cursor and Grok Build cloud agents read `.cursor/environment.json`, which runs `bash scripts/setup.sh`. After setup, use `uv run ruff check .` and `uv run pytest`.
+
+### WSL2: Reopen in Container
+
+On a Windows PC, open the repository from WSL2 in VS Code or Cursor, then run **Dev Containers: Reopen in Container**. The container image is Python 3.13. Setup runs `bash scripts/setup.sh` and fails if installation fails.
+
+### Secrets
+
+Copy `.env.example` to `.env` if you need local environment variables. The example file lists names only. Never commit `.env` or real tokens.
+
+- Local collection uses GitHub CLI authentication (`gh auth login`). `GH_TOKEN` is optional when `gh` is already authenticated.
+- The scheduled metrics workflow reads `METRICS_REPO_TOKEN` from GitHub Actions secrets.
+
+## Local Setup
+
+From the repository root after `bash scripts/setup.sh`.
 
 Confirm required tools:
 
-```cmd
-python --version
+```bash
+uv run python --version
 git --version
 gh --version
 cloc --version
@@ -232,13 +265,13 @@ cloc --version
 
 Confirm GitHub CLI authentication:
 
-```cmd
+```bash
 gh auth status
 ```
 
 If needed, authenticate with:
 
-```cmd
+```bash
 gh auth login
 ```
 
@@ -246,20 +279,20 @@ gh auth login
 
 Run the collector:
 
-```cmd
-python -u scripts\collect_metrics.py --repo-list config\repos.txt --workspace .cache\repos --output data --author-email YOUR_EMAIL@example.com --since 2026-01-01
+```bash
+uv run python -u scripts/collect_metrics.py --repo-list config/repos.txt --workspace .cache/repos --output data --author-email YOUR_EMAIL@example.com --since 2026-01-01
 ```
 
 If you use more than one Git commit email, add multiple `--author-email` arguments:
 
-```cmd
-python -u scripts\collect_metrics.py --repo-list config\repos.txt --workspace .cache\repos --output data --author-email FIRST_EMAIL@example.com --author-email SECOND_EMAIL@example.com --since 2026-01-01
+```bash
+uv run python -u scripts/collect_metrics.py --repo-list config/repos.txt --workspace .cache/repos --output data --author-email FIRST_EMAIL@example.com --author-email SECOND_EMAIL@example.com --since 2026-01-01
 ```
 
 After a successful local run, copy the CSV files to the dashboard data folder:
 
-```cmd
-copy data\*.csv docs\data\
+```bash
+cp data/*.csv docs/data/
 ```
 
 Then commit the updates:

@@ -9,7 +9,10 @@ __pycache__/
 .venv
 .venv-win
 venv/
-.env
+.ruff_cache/
+.pytest_cache/
+.env*
+!.env.example
 
 # OS/editor
 .DS_Store

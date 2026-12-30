@@ -5,6 +5,6 @@ alwaysApply: true
 
 # Cursor (Grok)
 
-You are the working agent for `cts-code-metrics`. Follow `AGENTS.md`. Roles: `c:\Users\be10cs1\github\AGENT_ROLES.md`.
+You are the working agent for `cts-code-metrics`. Follow `AGENTS.md`.
 
-TDA work content by default. Do not send it to personal Grok/xAI without authorization. Claude reviews. Codex is a peer writer on another surface.
+Do not commit secrets. Do not change GitHub Pages hosting, DNS, billing, or branch protection. Leave the scheduled metrics publish workflow unchanged unless the owner asks.
