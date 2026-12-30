@@ -1,18 +1,23 @@
 {
-  "name": "Python Development",
-  "image": "mcr.microsoft.com/devcontainers/python:3.11",
+  "name": "cts-code-metrics",
+  "image": "mcr.microsoft.com/devcontainers/python:3.13",
+  "forwardPorts": [8080],
+  "portsAttributes": {
+    "8080": {
+      "label": "Dashboard preview",
+      "onAutoForward": "notify"
+    }
+  },
   "customizations": {
     "vscode": {
       "extensions": [
-        "Anthropic.claude",
         "ms-python.python",
         "ms-python.vscode-pylance",
-        "ms-toolsai.jupyter",
         "charliermarsh.ruff",
         "DavidAnson.vscode-markdownlint",
         "EditorConfig.EditorConfig"
       ]
     }
   },
-  "postCreateCommand": "python -m pip install --upgrade pip && pip install -r requirements-dev.txt 2>/dev/null || pip install -r requirements.txt"
+  "postCreateCommand": "bash scripts/setup.sh"
 }

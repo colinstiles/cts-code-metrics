@@ -23,10 +23,9 @@ import json
 import shutil
 import subprocess
 from collections import defaultdict
-from datetime import datetime, timezone
+from collections.abc import Iterable
+from datetime import UTC, datetime
 from pathlib import Path
-from typing import Iterable
-
 
 EXCLUDE_DIRS = [
     ".git",
@@ -54,8 +53,7 @@ def run_command(
         cwd=cwd,
         check=False,
         text=True,
-        stdout=subprocess.PIPE,
-        stderr=subprocess.PIPE,
+        capture_output=True,
     )
 
     if check and result.returncode != 0:
@@ -396,7 +394,7 @@ def main() -> None:
     require_tool("gh")
     require_tool("cloc")
 
-    run_started = datetime.now(timezone.utc)
+    run_started = datetime.now(UTC)
     run_date = run_started.date().isoformat()
     run_timestamp_utc = run_started.isoformat(timespec="seconds").replace("+00:00", "Z")
 
